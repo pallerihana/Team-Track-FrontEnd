@@ -887,3 +887,22 @@ button.small {
     grid-column: 1 / -1;
   }
 }
+/* Login page */
+.auth { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+.auth-brand { display: flex; flex-direction: column; justify-content: center; padding: 8vw; background: #123c4a; color: #fff; }
+.auth .auth-brand h1 { margin: 0; font-size: clamp(36px, 5vw, 60px); background: none; color: #fff; -webkit-text-fill-color: #fff; }
+.auth .auth-brand h2 { margin: 8px 0 16px; color: #ffc857; }
+.auth-brand p { max-width: 40ch; font-size: 17px; }
+.auth-side { display: grid; place-items: center; padding: 32px; background: #fff; color: #17252f; }
+.auth-box { width: min(360px, 100%); }
+.auth .form-card { display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin: 20px 0 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.auth .form-card input,
+.auth .form-card button { flex: none; width: 100%; height: 46px; margin: 0; }
+
+/* Hide the floating buttons until logged in */
+body:has(.auth) > div:not(#root) { display: none !important; }
+
+@media (max-width: 800px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-brand { padding: 32px; }
+}

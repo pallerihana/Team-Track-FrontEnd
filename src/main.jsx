@@ -629,23 +629,34 @@ function App() {
 
   if (!user)
     return (
-      <main className="login-screen">
-        <h1>TeamTrack</h1>
+      <div className="auth">
         {toast}
-        <Form
-          label="Log in"
-          fields={[
-            ['email', 'Email', null, 'email'],
-            ['password', 'Password', null, 'password'],
-          ]}
-          onSave={async (v) => {
-            const r = await api('/auth/login', 'POST', v);
-            sessionStorage.token = r.token;
-            setUser(r.user);
-            setPage(0);
-          }}
-        />
-      </main>
+        <section className="auth-brand">
+          <h1>CodeTantra</h1>
+          <h2>Team Tracker</h2>
+          <p>Assign coding practice, follow each member’s progress and share clear reports.</p>
+        </section>
+
+        <section className="auth-side">
+          <div className="auth-box">
+            <h2>Log in</h2>
+            <p>Use your registered email and password.</p>
+            <Form
+              label="Log in"
+              fields={[
+                ['email', 'Email', null, 'email'],
+                ['password', 'Password', null, 'password'],
+              ]}
+              onSave={async (v) => {
+                const r = await api('/auth/login', 'POST', v);
+                sessionStorage.token = r.token;
+                setUser(r.user);
+                setPage(0);
+              }}
+            />
+          </div>
+        </section>
+      </div>
     );
 
   const pages =
